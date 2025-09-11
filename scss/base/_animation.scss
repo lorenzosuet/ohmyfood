@@ -1,0 +1,139 @@
+.loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0.80;
+      animation-duration: 2s; // durée de l'animation (ici 2 secondes)
+      animation-timing-function: ease-in-out; // accélération/décélération
+      animation-iteration-count: 1; // nombre de répétitions (1 par défaut)
+}
+
+@keyframes loader {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100000000000%);
+  }
+}
+
+@keyframes bounce {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(15px);
+        background-color: $color-secondary;
+    }
+    70% {
+        transform: translateY(-10px);
+        background-color: $color-secondary;
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes menu-list {
+    0% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/**** mixin ****/
+@mixin flexbox-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin box-shadow {
+    box-shadow: 0px 4px 8px 5px rgb(0 0 0 / 7%);
+}
+
+@mixin box-shadow-hover {
+    box-shadow: 0px 4px 8px 5px rgb(0 0 0 / 10%);
+}
+
+@mixin list-delay {
+    @for $i from 1 through 10 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.3}s;
+        }
+    }
+}
+
+@mixin mobile-only {
+    @media screen and (max-width: map-get($breakpoints, mobile)){
+        @content;
+    }
+}
+
+@mixin tablet-only {
+    @media screen and (max-width: map-get($breakpoints, tablet)){
+        @content;
+    }
+}
+
+/**** btn-heart ****/
+.btn-heart {
+    position: relative;
+    @include flexbox-center;
+
+    &--outline {
+        position: absolute;
+    }
+
+    &--solid {
+        position: absolute;
+        background: linear-gradient(180deg, #9356DC 0%, #FF79DA 100%);
+        background-clip: text;
+        color: transparent;
+        transform: scale(0);
+        transition: transform 300ms;
+    }
+    
+    &:hover {
+        cursor: pointer;
+        .btn-heart--solid {
+            transform: scale(1);
+        }
+        .btn-heart--outline {
+            background: linear-gradient(180deg, #9356DC 0%, #FF79DA 100%);
+            background-clip: text;
+            color: transparent;
+        }
+    }
+}
+
+/**** btn ****/
+.btn {
+    background-color: darken(white, 40);
+    background-image: linear-gradient(0deg,rgba(#9356DC, .9),rgba(#FF79DA, .9));
+    @include box-shadow;
+    color: white;
+    text-decoration: none;
+    padding: 15.5px 22px;
+    border-radius: 50px;
+    transition: .3s;
+
+    &:hover {
+        background-color: white;
+        @include box-shadow-hover;
+    }
+
+    &--menu {
+        padding: 15.5px 48.5px;
+    }
+}
