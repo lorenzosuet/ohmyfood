@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  scroll-behavior: smooth;
+}
+
+
+  a {
+    text-decoration: none;
+    color: inherit;
+   
+  }
+
+/**** container ****/
+section {
+    padding: 50px 20px;
+}
+
+.container {
+    margin: auto;
+    max-width: 1440px;
+}
+
+
